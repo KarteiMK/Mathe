@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Lernkarten 32741</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#eef2f7;color:#0f172a;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:24px;margin:8px 0 2px}
+h2{font-size:17px;margin:0 0 12px}
+.sub{color:#64748b;font-size:14px;margin:0 0 16px;line-height:1.5}
+.panel{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:#475569;margin-bottom:6px}
+select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:#0f172a}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;padding:8px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#2563eb}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
+.btn-p{background:#2563eb;color:#fff;margin-top:8px}
+.btn-s{background:#e2e8f0;color:#0f172a;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0 6px}
+.bar>div{height:100%;background:#16a34a;border-radius:999px;transition:width .3s}
+.statline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#334155;padding:4px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#475569;margin-top:4px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px;align-items:center}
+.bdg{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-id{background:#0f172a;color:#fff}
+.b-H{background:#fee2e2;color:#b91c1c}
+.b-M{background:#fef3c7;color:#92400e}
+.b-N{background:#e2e8f0;color:#475569}
+.b-t{background:#e0e7ff;color:#3730a3}
+.b-e{background:#dcfce7;color:#166534}
+.flip{perspective:1400px;cursor:pointer;margin:4px 0 14px;touch-action:manipulation}
+.flip-inner{display:grid;transform-style:preserve-3d;transition:transform .45s ease}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:18px;padding:22px;min-height:320px;box-shadow:0 2px 10px rgba(15,23,42,.10);display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg);background:#f8fafc}
+.lab{font-size:11px;font-weight:800;letter-spacing:.08em;color:#94a3b8;margin-bottom:10px}
+.txt{font-size:18px;line-height:1.6}
+.hint{text-align:center;font-size:13px;color:#94a3b8;margin-top:12px}
+.rates{display:flex;gap:10px}
+.rate{flex:1;padding:16px 6px;border:none;border-radius:14px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;touch-action:manipulation}
+.rate:disabled{opacity:.3}
+.rate:active{transform:scale(.97)}
+.r-f{background:#dc2626}
+.r-u{background:#d97706}
+.r-k{background:#16a34a}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #e2e8f0;font-size:15px}
+.row:last-child{border-bottom:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.note{font-size:12px;color:#94a3b8;margin-top:14px;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const CARDS = [
+{"id":"E1-01","e":1,"th":"Vektoren & Matrizen","p":"H","t":"Def","f":"Was ist das Skalarprodukt zweier Vektoren a, b ∈ ℝⁿ? Welche Rechenregeln gelten?","a":"a·b = Σᵢ aᵢ·bᵢ = aᵀb\nRegeln: kommutativ, distributiv, bilinear: (λa)·b = λ·(a·b)"},
+{"id":"E1-02","e":1,"th":"Vektoren & Matrizen","p":"H","t":"Def","f":"Wann heißen zwei Vektoren orthogonal?","a":"Wenn a·b = 0 (rechter Winkel). Der Nullvektor ist zu jedem Vektor orthogonal."},
+{"id":"E1-03","e":1,"th":"Vektoren & Matrizen","p":"M","t":"Def","f":"Wie ist die euklidische Norm (Länge) eines Vektors definiert?","a":"‖a‖ = √(a·a) = √(Σᵢ aᵢ²)"},
+{"id":"E1-04","e":1,"th":"Vektoren & Matrizen","p":"H","t":"Def","f":"Was ist eine m×n-Matrix?","a":"Rechteckiges Zahlenschema A = (aᵢⱼ) mit m Zeilen und n Spalten; aᵢⱼ = Element in Zeile i, Spalte j."},
+{"id":"E1-05","e":1,"th":"Vektoren & Matrizen","p":"H","t":"Aufz","f":"Rechenregeln für Matrizen: Addition, Skalarmultiplikation, Multiplikation, Transponieren?","a":"Addition und Skalarmultiplikation elementweise (Addition nur bei gleicher Dimension).\n(AB)ᵢⱼ = Σₖ aᵢₖ·bₖⱼ (Spaltenzahl von A = Zeilenzahl von B). Multiplikation ist NICHT kommutativ.\n(Aᵀ)ᵢⱼ = aⱼᵢ; (AB)ᵀ = BᵀAᵀ"},
+{"id":"E1-06","e":1,"th":"Vektoren & Matrizen","p":"M","t":"Def","f":"Was sind Einheitsmatrix E und Nullmatrix O?","a":"E: quadratisch, Einsen auf der Diagonale, sonst Nullen → AE = EA = A. O: alle Einträge 0."},
+{"id":"E1-07","e":1,"th":"Determinante","p":"H","t":"Def","f":"Wie berechnet man die Determinante einer 2×2- und einer 3×3-Matrix?","a":"2×2: det[[a,b],[c,d]] = ad − bc. 3×3: Sarrus-Regel."},
+{"id":"E1-08","e":1,"th":"Determinante","p":"H","t":"Def","f":"Was besagt der Laplace-Entwicklungssatz?","a":"Entwicklung nach Zeile i (oder Spalte j): det A = Σⱼ (−1)^(i+j) · aᵢⱼ · det Aᵢⱼ; Aᵢⱼ = Streichungsmatrix (Minor); Vorzeichenmuster (−1)^(i+j)."},
+{"id":"E1-09","e":1,"th":"Determinante","p":"H","t":"Aufz","f":"Zentrale Eigenschaften der Determinante (D1–D3 u. a.)?","a":"D1: linear in jeder Zeile. D2: alternierend (Zeilenvertauschung wechselt Vorzeichen). D3: normiert, det E = 1.\nDreiecksmatrix: det = Produkt der Diagonalelemente.\ndet(AB) = det A · det B; det Aᵀ = det A"},
+{"id":"E1-10","e":1,"th":"Determinante","p":"M","t":"Ver","f":"Welche Zeilenumformung ist werterhaltend für det A?","a":"Die Addition des λ-fachen einer Zeile zu einer anderen ändert det A nicht."},
+{"id":"E1-11","e":1,"th":"Determinante","p":"H","t":"Zus","f":"Zusammenhang Invertierbarkeit und Determinante?","a":"A ist genau dann invertierbar, wenn det A ≠ 0. Außerdem: det(A⁻¹) = 1/det A."},
+{"id":"E1-12","e":1,"th":"Inverse & Cramer","p":"H","t":"Anw","f":"Wie berechnet man die inverse Matrix A⁻¹ über die Adjunkte?","a":"A⁻¹ = (1/det A) · adj(A); adj(A) = Transponierte der Kofaktormatrix (Kofaktoren mit Vorzeichen (−1)^(i+j), transponiertes Vorzeichenschema)."},
+{"id":"E1-13","e":1,"th":"Inverse & Cramer","p":"H","t":"Anw","f":"Cramersche Regel für Ax = b mit det A ≠ 0?","a":"xⱼ = det Aⱼ / det A; dabei entsteht Aⱼ aus A durch Ersetzen der j-ten Spalte durch b."},
+{"id":"E1-14","e":1,"th":"Eigenwerte & Diagonalisierung","p":"H","t":"Def","f":"Was sind Eigenwert und Eigenvektor einer quadratischen Matrix A?","a":"Ax = λx mit x ≠ 0: λ = Eigenwert, x = Eigenvektor. Eigenwerte = Nullstellen des charakteristischen Polynoms p(λ) = det(A − λE)."},
+{"id":"E1-15","e":1,"th":"Eigenwerte & Diagonalisierung","p":"H","t":"Aufz","f":"Eigenschaften symmetrischer reeller Matrizen (Eigenwerte, Eigenvektoren)?","a":"Alle Eigenwerte reell; Eigenvektoren zu verschiedenen Eigenwerten sind orthogonal."},
+{"id":"E1-16","e":1,"th":"Eigenwerte & Diagonalisierung","p":"H","t":"Anw","f":"Wie diagonalisiert man eine symmetrische Matrix A?","a":"QᵀAQ = D mit orthogonaler Matrix Q (Spalten: normierte Eigenvektoren u = x/‖x‖) und Diagonalmatrix D der Eigenwerte; also A = QDQᵀ."},
+{"id":"E1-17","e":1,"th":"Eigenwerte & Diagonalisierung","p":"M","t":"Ver","f":"Welche Eigenwerte hat eine Dreiecksmatrix?","a":"Genau ihre Diagonalelemente."},
+{"id":"E1-18","e":1,"th":"AHP","p":"M","t":"Def","f":"Wofür steht AHP und wie läuft das Verfahren ab?","a":"Analytic Hierarchy Process: multikriterielle Entscheidung. Paarvergleich der Alternativen je Kriterium auf Skala 1–9 (reziprok: vⱼᵢ = 1/vᵢⱼ); Nutzenwerte je Kriterium; Konsistenzprüfung; Aggregation mit Kriteriengewichten."},
+{"id":"E1-19","e":1,"th":"AHP","p":"M","t":"Aufz","f":"Wie wird die Konsistenz einer AHP-Vergleichsmatrix beurteilt?","a":"Konsistenzbedingung: vᵢⱼ = vᵢₗ · vₗⱼ. Bei Inkonsistenz: λmax ≈ n, Nutzenwerte als geometrisches Mittel uᵢ = (Πⱼ vᵢⱼ)^(1/n).\nCI = (λmax − n)/(n − 1); CR = CI/RI; CR < 0,1 tolerabel; RI = Random Index aus Tabelle je n."},
+{"id":"E1-20","e":1,"th":"AHP","p":"M","t":"Anw","f":"Wie bildet man bei mehreren Kriterien k den Gesamtnutzen?","a":"Gewichtete Summe: uᵢ = Σₖ wₖ · uᵢ⁽ᵏ⁾ (Kriteriengewichte wₖ × Nutzenwerte uᵢ⁽ᵏ⁾ je Kriterium)."},
+{"id":"E1-21","e":1,"th":"Quadratische Formen & Portfolio","p":"H","t":"Def","f":"Was ist eine quadratische Form?","a":"q(x) = xᵀAx; o.B.d.A. symmetrische Darstellungsmatrix B = (A + Aᵀ)/2."},
+{"id":"E1-22","e":1,"th":"Quadratische Formen & Portfolio","p":"H","t":"Aufz","f":"Welche Definitheitsarten quadratischer Formen gibt es?","a":"pos. definit: xᵀAx > 0 für alle x ≠ 0; neg. definit: < 0; pos./neg. semidefinit: ≥ 0 bzw. ≤ 0; indefinit: Vorzeichenwechsel."},
+{"id":"E1-23","e":1,"th":"Quadratische Formen & Portfolio","p":"H","t":"Anw","f":"Hurwitz-Kriterium und Eigenwertkriterium?","a":"Hurwitz: alle führenden Hauptminoren Aₖ > 0 → pos. definit; (−1)ᵏ·Aₖ > 0 → neg. definit.\nEigenwertkriterium: pos. definit ⟺ alle Eigenwerte > 0 (neg. definit ⟺ alle < 0)."},
+{"id":"E1-24","e":1,"th":"Quadratische Formen & Portfolio","p":"M","t":"Ver","f":"Wie liest man die Definitheit an einer Diagonalmatrix ab?","a":"Direkt an den Diagonalelementen (alle > 0 → pos. definit usw.)."},
+{"id":"E1-25","e":1,"th":"Quadratische Formen & Portfolio","p":"H","t":"Anw","f":"Portfoliorisiko im Portfolio-Selection-Modell (Markowitz)?","a":"Var = xᵀAx mit der Kovarianzmatrix A (symmetrisch, positiv semidefinit). Diversifikation senkt das Risiko."},
+{"id":"E1-26","e":1,"th":"Lineare Optimierung","p":"H","t":"Def","f":"Wie lautet ein lineares Programm in Standardform?","a":"max cᵀx u.d.N. Ax ≤ b, x ≥ 0 (bzw. Minimierung)."},
+{"id":"E1-27","e":1,"th":"Lineare Optimierung","p":"H","t":"Aufz","f":"Wie überführt man beliebige LP-Formulierungen in die Standardform?","a":"min → max: Zielfunktion mit −1 multiplizieren. Gleichungen → zwei Ungleichungen oder Substitution. Freie Variable: x = x⁺ − x⁻. ≥-Nebenbedingungen mit −1 multiplizieren."},
+{"id":"E1-28","e":1,"th":"Lineare Optimierung","p":"M","t":"Anw","f":"Typische LP-Modellierungsansätze?","a":"Produktionsplanung, Finanz-/Portfolioplanung, Transport-/Flussproblem, Goal Programming mit Abweichungsvariablen d⁻, d⁺."},
+{"id":"E1-29","e":1,"th":"Lineare Optimierung","p":"H","t":"Def","f":"Zulässigkeitsbereich X, Ecke, redundante Nebenbedingung?","a":"X = {x : Ax ≤ b, x ≥ 0} ist konvex (Schnitt konvexer Halbräume). Ecke: nicht als echte Konvexkombination anderer Punkte aus X darstellbar. Redundante NB: ohne Einfluss auf X."},
+{"id":"E1-30","e":1,"th":"Lineare Optimierung","p":"M","t":"Def","f":"Basislösung und Schlupfvariablen?","a":"n Nichtbasisvariablen = 0; m Basisvariablen mit linear unabhängigen Spalten. Schlupfvariablen s = b − Ax ≥ 0. Bis zu C(n+m, m) mögliche Basen."},
+{"id":"E1-31","e":1,"th":"Lineare Optimierung","p":"H","t":"Anw","f":"Simplex-Algorithmus: Schritte S1–S6?","a":"S1: Ausgangstableau, Zielfunktionszeile z − cᵀx = 0.\nS2: optimal, wenn alle a₀ⱼ ≥ 0.\nS3: Pivotspalte = negativster Zielfunktionskoeffizient.\nS4: alle aᵢⱼ* ≤ 0 → LP unbeschränkt.\nS5: Pivotzeile nach Minimum-Quotienten-Regel min{bᵢ/aᵢⱼ* : aᵢⱼ* > 0}.\nS6: Pivotschritt (Basistausch)."},
+{"id":"E1-32","e":1,"th":"Lineare Optimierung","p":"H","t":"Ver","f":"Was besagt das Simplex-Theorem?","a":"Ist X nichtleer und beschränkt, so liegt das Maximum in mindestens einer Ecke von X."},
+{"id":"E1-33","e":1,"th":"Lineare Optimierung","p":"M","t":"Ver","f":"Wann hat ein LP mehrere optimale Lösungen?","a":"Im optimalen Tableau Nichtbasisvariable mit a₀ⱼ = 0 → weitere optimale Basislösung. Die optimale Menge besteht aus Konvexkombinationen der optimalen Basislösungen."},
+{"id":"E1-34","e":1,"th":"Lineare Optimierung","p":"H","t":"Def","f":"Was bedeuten Schattenpreis und reduzierte Kosten?","a":"Schattenpreis: Änderung des Zielfunktionswerts bei Erhöhung einer Ressource um 1 (wirksam nur bei bindender NB, Schlupf = 0). Reduzierte Kosten: nötige Erhöhung von cⱼ, damit eine Nichtbasisvariable in die Basis aufgenommen wird."},
+{"id":"E1-35","e":1,"th":"Lineare Optimierung","p":"N","t":"Anw","f":"Womit lassen sich LPs in der Praxis lösen?","a":"Z. B. mit dem R-Paket lpSolve."}
+,
+{"id":"E2-01","e":2,"th":"Funktionen mehrerer Variablen","p":"M","t":"Def","f":"f : D ⊆ ℝⁿ → ℝ: Wann ist der Graph darstellbar? Was ist ein Polynom?","a":"Graph nur für n ≤ 2 darstellbar. Polynom = Summe von Monomen a·x₁^α₁···xₙ^αₙ; Grad = maximale Exponentensumme. Sonderfälle: lineare, quadratische Funktion."},
+{"id":"E2-02","e":2,"th":"Funktionen mehrerer Variablen","p":"H","t":"Def","f":"Wie ist Stetigkeit bei Funktionen mehrerer Variablen definiert?","a":"f stetig in x₀: Für jede Koordinatenfolge x⁽ᵏ⁾ → x₀ gilt f(x⁽ᵏ⁾) → f(x₀)."},
+{"id":"E2-03","e":2,"th":"Funktionen mehrerer Variablen","p":"H","t":"Def","f":"Konvexität/Konkavität (inkl. strenger Fall)?","a":"Konvex: f(λx'+(1−λ)x'') ≤ λf(x')+(1−λ)f(x'') für alle λ ∈ [0,1]. Konkav: ≥. Streng: < bzw. > für x' ≠ x''."},
+{"id":"E2-04","e":2,"th":"Funktionen mehrerer Variablen","p":"M","t":"Aufz","f":"Was bedeutet Homogenität vom Grad α?","a":"f(λx) = λ^α · f(x). linear-homogen: α = 1; unterlinear: α < 1; überlinear: α > 1. Cobb-Douglas x₁^α₁···xₙ^αₙ: homogen vom Grad Σᵢ αᵢ."},
+{"id":"E2-05","e":2,"th":"Partielle Ableitungen & Gradient","p":"H","t":"Def","f":"Partielle Ableitung erster Ordnung: Definition und Ableitungsregeln?","a":"f_xᵢ(x) = lim(h→0) [f(x+h·eᵢ) − f(x)]/h (nur eine Variable variiert). Regeln: Faktor-, Summen-, Produkt-, Quotientenregel."},
+{"id":"E2-06","e":2,"th":"Partielle Ableitungen & Gradient","p":"H","t":"Def","f":"Gradient: Definition und Bedeutung?","a":"grad f = ∇f = (f_x₁, …, f_xₙ)ᵀ; Richtung des steilsten Anstiegs."},
+{"id":"E2-07","e":2,"th":"Partielle Ableitungen & Gradient","p":"H","t":"Anw","f":"Verallgemeinerte Kettenregel?","a":"F(t) = f(g₁(t),…,gₙ(t)) → F'(t) = grad f(g(t))ᵀ · (g₁'(t),…,gₙ'(t))ᵀ."},
+{"id":"E2-08","e":2,"th":"Partielle Ableitungen & Gradient","p":"H","t":"Ver","f":"Eulersche Homogenitätsrelation?","a":"f homogen vom Grad α ⟺ grad f(x)ᵀ · x = α · f(x)."},
+{"id":"E2-09","e":2,"th":"Hesse & Satz von Schwarz","p":"H","t":"Def","f":"Was ist die Hesse-Matrix?","a":"H_f(x) = (f_xᵢxⱼ): n×n-Matrix der zweiten partiellen Ableitungen."},
+{"id":"E2-10","e":2,"th":"Hesse & Satz von Schwarz","p":"H","t":"Ver","f":"Was besagt der Satz von Schwarz?","a":"Bei stetigen partiellen Ableitungen 2. Ordnung ist die Ableitungsreihenfolge vertauschbar → Hesse-Matrix symmetrisch."},
+{"id":"E2-11","e":2,"th":"Elastizität, Differential & Taylor","p":"M","t":"Def","f":"Änderungsrate und Elastizität (1D); Einteilung?","a":"r_f = f'/f; ε_f = x·f'/f. elastisch: |ε| > 1; unelastisch: |ε| < 1; 1-elastisch: |ε| = 1."},
+{"id":"E2-12","e":2,"th":"Elastizität, Differential & Taylor","p":"M","t":"Aufz","f":"Partielle Elastizität und Kreuzpreiselastizität?","a":"ε_{f,xᵢ} = xᵢ·f_xᵢ/f (bei Cobb-Douglas = Exponent αᵢ). Kreuzpreiselastizität: > 0 Substitut, < 0 Komplement, = 0 unabhängig."},
+{"id":"E2-13","e":2,"th":"Elastizität, Differential & Taylor","p":"H","t":"Def","f":"Totales Differential und Tangentialhyperebene?","a":"df = Σᵢ f_xᵢ dxᵢ = grad fᵀ dx. Tangentialhyperebene: t(x) = f(x₀) + grad f(x₀)ᵀ(x − x₀)."},
+{"id":"E2-14","e":2,"th":"Elastizität, Differential & Taylor","p":"M","t":"Anw","f":"Taylor-Polynom (1D und n-dimensional) und typische Anwendungen?","a":"1D: T_m = Σ_{ℓ=0..m} f⁽ℓ⁾(x₀)/ℓ! · (x−x₀)^ℓ. n-dim: 1. Grad = Tangentialhyperebene; 2. Grad: + ½(x−x₀)ᵀH_f(x₀)(x−x₀); Restglied R_m = f − T_m.\nAnwendungen: Zinsänderungsrisiko (Kapitalwert), VaR, Black-Scholes, numerische Integration."},
+{"id":"E2-15","e":2,"th":"Optimierung ohne NB","p":"H","t":"Def","f":"ε-Umgebung (euklidischer Abstand)?","a":"U_ε(x₀) = {x : ‖x−x₀‖ < ε} mit ‖x‖ = √(Σᵢ xᵢ²)."},
+{"id":"E2-16","e":2,"th":"Optimierung ohne NB","p":"H","t":"Def","f":"Wann liegt ein lokales Maximum/Minimum vor (strikt)?","a":"f(x₀) ≥ f(x) (Max) bzw. f(x₀) ≤ f(x) (Min) für alle x ∈ U_ε(x₀); strikt bei echten Ungleichungen."},
+{"id":"E2-17","e":2,"th":"Optimierung ohne NB","p":"H","t":"Anw","f":"Notwendige Bedingung für ein lokales Optimum?","a":"grad f(x₀) = 0 (stationäre Stelle / kritischer Punkt)."},
+{"id":"E2-18","e":2,"th":"Optimierung ohne NB","p":"H","t":"Anw","f":"Hinreichende Bedingung über die Hesse-Matrix und 2D-Spezialfall?","a":"H_f(x₀) neg. definit → lokales Max; pos. definit → lokales Min; indefinit → Sattelpunkt.\n2D: det H > 0 & f_x₁x₁ < 0 → Max; det H > 0 & f_x₁x₁ > 0 → Min; det H < 0 → Sattelpunkt; det H = 0 → keine Aussage."},
+{"id":"E2-19","e":2,"th":"Optimierung ohne NB","p":"H","t":"Ver","f":"Zusammenhang Konvexität und Hesse-Matrix; wann ist ein Optimum global?","a":"f konvex ⟺ H_f pos. semidefinit; streng konvex ⟺ pos. definit. Global: H_f auf ganz D_f neg./pos. definit → globales Max/Min an jeder stationären Stelle. Konvexe Funktion auf konvexer Menge: stationäre Stelle = globales Min (konkav: globales Max)."},
+{"id":"E2-20","e":2,"th":"Optimierung ohne NB","p":"H","t":"Anw","f":"Vorgehen O1–O4 zur Optimumbestimmung?","a":"O1: Gradient bilden. O2: stationäre Stellen lösen (grad f = 0). O3: Hesse-Matrix aufstellen. O4: Definitheit der Hesse in den stationären Stellen prüfen."},
+{"id":"E2-21","e":2,"th":"Optimierung ohne NB","p":"N","t":"Anw","f":"Ökonomische Beispiele für Optimierung ohne Nebenbedingungen?","a":"Steiner-Weber-Problem (optimaler Standort: Minimierung der Summe euklidischer Abstände, iterativ z. B. nach Miehle); lineare Regression als Minimierung der Abweichungsquadrate Σ(ŷ(xᵢ)−yᵢ)²."},
+{"id":"E2-22","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Def","f":"Problemstellung mit Gleichheitsnebenbedingungen?","a":"max/min z(x) u.d.N. gᵢ(x) = 0, i = 1..m < n; X = {x ∈ D : gᵢ(x) = 0 ∀i}. h(x) = c normiert man als g(x) = h(x) − c = 0."},
+{"id":"E2-23","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Anw","f":"Variablensubstitution / Eliminationsmethode (E1–E4)?","a":"E1–E2: NB schrittweise nach m Variablen auflösen und in z sowie die restlichen NB einsetzen. E3: reduzierte Funktion ohne NB optimieren (wie ohne NB). E4: Resubstitution. Voraussetzung: explizit auflösbar."},
+{"id":"E2-24","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Def","f":"Wie ist die Lagrange-Funktion definiert?","a":"L(x,λ) = z(x) + Σᵢ λᵢ·gᵢ(x) mit Lagrange-Multiplikatoren λᵢ; insgesamt n+m Variablen."},
+{"id":"E2-25","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Anw","f":"Lagrange-Methode L1–L2: notwendige Bedingung?","a":"grad L = 0: ∂z/∂xⱼ + Σᵢ λᵢ·∂gᵢ/∂xⱼ = 0 (j = 1..n) und gᵢ(x) = 0 (i = 1..m). Gleichungssystem mit n+m Gleichungen/Unbekannten lösen → stationäre Stelle. Voraussetzung: rg g'(x₀) = m (voller Rang)."},
+{"id":"E2-26","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Ver","f":"Wann ist eine Lagrange-stationäre Stelle ein globales Optimum?","a":"Hesse von L ist direkt nicht aussagekräftig (Funktionswert an stationärer Stelle unabhängig von λ). Aber: L(x,λ₀) konvex in x → globales Min, konkav → globales Max; sonst Funktionswerte der Kandidaten vergleichen."},
+{"id":"E2-27","e":2,"th":"Optimierung mit NB (Lagrange)","p":"H","t":"Def","f":"Ökonomische Interpretation des Lagrange-Multiplikators λᵢ (Schattenpreis)?","a":"λᵢ gibt an, wie sich der optimale Zielfunktionswert ändert, wenn die Ressource cᵢ (rechte Seite der NB) um 1 (bzw. Δ) erhöht wird; ∂L/∂cᵢ = −λᵢ. λᵢ = „Preis“ der Ressource."},
+{"id":"E2-28","e":2,"th":"Konvexe Optimierung & KKT","p":"H","t":"Def","f":"Nichtlineares Programm (NLP) und konvexes Programm (KP)?","a":"NLP: min{z(x) : gᵢ(x) ≤ 0, x ∈ D}. KP: z konvex, alle gᵢ konvex, x ≥ 0 → Zulässigkeitsbereich konvex. max → min durch Multiplikation mit −1. Streng konvexe Zielfunktion → eindeutige optimale Lösung."},
+{"id":"E2-29","e":2,"th":"Konvexe Optimierung & KKT","p":"H","t":"Aufz","f":"KKT-Bedingungen (a)–(e)?","a":"L(x,λ) = z(x) + Σᵢ λᵢ gᵢ(x): (a) L_xⱼ ≥ 0; (b) L_λᵢ = gᵢ ≤ 0; (c) xⱼ·L_xⱼ = 0; (d) λᵢ·gᵢ = 0 (komplementäre Schlupfbedingung); (e) λᵢ ≥ 0 — für alle j = 1..n, i = 1..m."},
+{"id":"E2-30","e":2,"th":"Konvexe Optimierung & KKT","p":"H","t":"Ver","f":"Slater-Bedingung: Was leistet sie?","a":"Es existiert ein x mit gᵢ(x) < 0 für alle nichtlinearen NB (innere Punkte des Zulässigkeitsbereichs). Dann ist x* genau dann optimal, wenn die KKT-Bedingungen erfüllbar sind (notwendig UND hinreichend)."},
+{"id":"E2-31","e":2,"th":"Konvexe Optimierung & KKT","p":"H","t":"Anw","f":"Vorgehen KKT1–KKT4 zur Prüfung einer Kandidatenlösung?","a":"KKT1: Slater prüfen (bei linearen NB irrelevant). KKT2: L und partielle Ableitungen aufstellen. KKT3: xⱼ > 0 ⇒ L_xⱼ = 0; gᵢ < 0 ⇒ λᵢ = 0. KKT4: restliche Bedingungen (a)–(e) prüfen; widersprüchlich lösbar → nicht optimal. Bindende Restriktion (λᵢ > 0): Zielfunktionsänderung λᵢ·Δ; nicht bindend: λᵢ = 0."},
+{"id":"E3-01","e":3,"th":"Grundlagen DGL","p":"H","t":"Def","f":"Gewöhnliche DGL: allgemeine Form, Ordnung, explizite Form, Lösung, Anfangswertproblem?","a":"F(x,y,y',…,y⁽ⁿ⁾) = 0; Ordnung n; explizit y⁽ⁿ⁾ = f(x,y,…,y⁽ⁿ⁻¹⁾). Lösung = Funktion, die die DGL erfüllt; allgemeine Lösung enthält n Konstanten. AWP: DGL + Anfangsbedingungen → spezielle Lösung."},
+{"id":"E3-02","e":3,"th":"Grundlagen DGL","p":"M","t":"Ver","f":"Was ist ein Richtungsfeld?","a":"Jedem Punkt (x,y) wird das Linienelement mit Steigung y' = f(x,y) zugeordnet; Lösungskurven folgen den Linienelementen (Bsp. y' = 0,5x → y = 0,25x² + c)."},
+{"id":"E3-03","e":3,"th":"Grundlagen DGL","p":"H","t":"Def/Anw","f":"Separable DGL y' = g(x)·h(y): Lösung durch Trennung der Variablen (T1–T5)?","a":"∫dy/h(y) = ∫g(x)dx → H(y) = G(x) + c → y = H⁻¹(G(x)+c). Jede Nullstelle a von h liefert eine konstante Zusatzlösung y ≡ a."},
+{"id":"E3-04","e":3,"th":"Grundlagen DGL","p":"H","t":"Anw","f":"Lösen Sie y' = x·e^(−y) mit Anfangswert y(2) = 1.","a":"Trennung: e^y dy = x dx → e^y = x²/2 + c → y = ln(x²/2 + c). Anfangsbedingung: c = e − 2, also y(x) = ln(x²/2 + e − 2)."},
+{"id":"E3-05","e":3,"th":"Grundlagen DGL","p":"H","t":"Def/Anw","f":"Ähnlichkeits-DGL y' = g(y/x): Vorgehen?","a":"Substitution z = y/x (also y = xz, y' = z + xz') überführt in eine separable DGL in z; diese lösen, dann Resubstitution z = y/x."},
+{"id":"E3-06","e":3,"th":"Grundlagen DGL","p":"M","t":"Anw","f":"Logistisches vs. exponentielles Wachstum (DGL und Lösung)?","a":"Exponentiell: y'/y = α → y = y₀·e^(αt). Logistisch: y'/y = α(1 − y/κ) → y(t) = κ/(1 + β·e^(−αt)); monoton wachsend mit Grenzwert κ."},
+{"id":"E3-07","e":3,"th":"Grundlagen DGL","p":"M","t":"Anw","f":"Welche Funktionen haben konstante Elastizität ε = x·y'/y = a?","a":"Genau die Cobb-Douglas-Funktionen: y = ĉ·x^a."},
+{"id":"E3-08","e":3,"th":"Lineare DGL","p":"H","t":"Def","f":"Lineare DGL n-ter Ordnung; homogen/inhomogen; Spezialfall 1. Ordnung?","a":"y⁽ⁿ⁾ + a_{n−1}(x)y⁽ⁿ⁻¹⁾ + … + a₀(x)y = r(x); homogen falls r ≡ 0 (sonst Störfunktion/Inhomogenität r). 1. Ordnung: y' + a(x)y = r(x)."},
+{"id":"E3-09","e":3,"th":"Lineare DGL","p":"H","t":"Anw","f":"Wie löst man die homogene lineare DGL 1. Ordnung y' + a(x)y = 0?","a":"Separabel: y_h = c·e^(−A(x)) mit A(x) = ∫a(x)dx; c aus der Anfangsbedingung."},
+{"id":"E3-10","e":3,"th":"Lineare DGL","p":"H","t":"Anw","f":"Inhomogene lineare DGL 1. Ordnung: Variation der Konstanten (V1–V6); Lösungsstruktur?","a":"y_h = c·e^(−A); Ansatz c → c(x); Einsetzen liefert c'(x) = r(x)·e^{A(x)}; c(x) = ∫r·e^A dx.\nAllgemeine Lösung: y = (c + ∫ r(x)e^{A(x)}dx)·e^(−A(x)). Struktur: y = y_spezielle + y_homogene."},
+{"id":"E3-11","e":3,"th":"Lineare DGL","p":"M","t":"Aufz","f":"Lineare (Un)Abhängigkeit von Funktionen; Wronski-Determinante?","a":"α₁y₁ + … + αₙyₙ ≡ 0 mit nicht allen αᵢ = 0 → linear abhängig. W(x) = det der Matrix aus den Funktionen und ihren Ableitungen bis y⁽ⁿ⁻¹⁾; W(x₀) ≠ 0 → linear unabhängig. Funktionen pᵢ(x)e^{kᵢx} mit paarweise verschiedenen kᵢ sind linear unabhängig."},
+{"id":"E3-12","e":3,"th":"Lineare DGL","p":"H","t":"Def","f":"Lineare DGL 2. Ordnung mit konstanten Koeffizienten?","a":"y'' + a₁y' + a₀y = r(x) mit a₁, a₀ ∈ ℝ."},
+{"id":"E3-13","e":3,"th":"Lineare DGL","p":"H","t":"Anw","f":"Homogene lineare DGL 2. Ordnung lösen (K1–K3)?","a":"Ansatz y = e^(λx) → charakteristische Gleichung λ² + a₁λ + a₀ = 0; λ₁,₂ = −a₁/2 ± √((a₁/2)² − a₀).\nZwei verschiedene reelle Nullstellen: y_h = c₁e^{λ₁x} + c₂e^{λ₂x}. Doppelte Nullstelle λ: y_h = c₁e^{λx} + c₂·x·e^{λx}.\n(Komplexe Nullstellen werden im Skript nicht behandelt.)"},
+{"id":"E3-14","e":3,"th":"Lineare DGL","p":"H","t":"Def","f":"Was ist ein Fundamentalsystem?","a":"Zwei linear unabhängige Lösungen y₁, y₂ einer homogenen linearen DGL 2. Ordnung (Wronski-Determinante ≠ 0); allgemeine Lösung y_h = c₁y₁ + c₂y₂."},
+{"id":"E3-15","e":3,"th":"Lineare DGL","p":"H","t":"Anw","f":"Inhomogene lineare DGL 2. Ordnung mit polynomieller Störung r(x) (Grad m): Ansatz (K1–K8)?","a":"Ansatz y_s = p(x) (Polynom Grad m); falls a₀ = 0, a₁ ≠ 0: x·p(x); falls a₀ = a₁ = 0: x²·p(x). Koeffizientenvergleich nach Einsetzen. y = y_s + y_h; c₁, c₂ aus den Anfangsbedingungen."},
+{"id":"E3-16","e":3,"th":"Lineare DGL","p":"M","t":"Anw","f":"Ökonomische Modelle mit linearen DGL (Evans)?","a":"Preisfestsetzungsmodell: p'(t) = γ(N(p) − A(p)) mit N = a − bp, A = α + βp → lineare DGL 1. Ordnung; Gleichgewichtspreis p* = (a − α)/(b + β), lim p(t) = p*. Mit Preisbeschleunigung p'' → DGL 2. Ordnung."},
+{"id":"E3-17","e":3,"th":"Differenzengleichungen","p":"H","t":"Def","f":"Lineare DiffGL n-ter Ordnung mit konstanten Koeffizienten: Form, homogen, Ordnung, Anfangswerte, Δ, Zinseszins?","a":"y_{t+n} + a_{n−1}y_{t+n−1} + … + a₀y_t = r_t; homogen falls r_t ≡ 0. Ordnung = größter − kleinster Index. Allgemeine Lösung enthält n Parameter (Anfangswerte y₀,…,y_{n−1}). Δy_t = y_{t+1} − y_t; Grenzübergang Δt → 0 liefert die DGL. Zinseszins: K_{t+1} = (1+i)K_t → K_t = K₀(1+i)^t."},
+{"id":"E3-18","e":3,"th":"Differenzengleichungen","p":"H","t":"Anw","f":"Lösen Sie y_{t+1} + a·y_t = r (a, r konstant) mit Anfangswert y₀.","a":"Fall a = −1: y_t = y₀ + r·t.\nSonst: y_t = (y₀ − r/(1+a))·(−a)^t + r/(1+a) (geometrische Reihe / Rentenendwertfaktor)."},
+{"id":"E3-19","e":3,"th":"Differenzengleichungen","p":"M","t":"Anw","f":"Spinnweb-Modell: DiffGL und Konvergenzbedingung?","a":"p_{t+1} + (β/b)·p_t = (a−α)/b. Konvergenz gegen den Gleichgewichtspreis p* = (a−α)/(b+β), falls β < b (d. h. |−β/b| < 1); sonst Divergenz (oszillierend)."},
+{"id":"E3-20","e":3,"th":"Differenzengleichungen","p":"M","t":"Anw","f":"Wachstumsmodell (Boulding, diskret): DiffGL und Lösung?","a":"y_{t+1} − y_t = γ·i_t, y_t = k_t + i_t, k_t = α + βy_t → y_{t+1} + (γ(β−1)−1)y_t = −αγ.\nLösung: y_t = (y₀ − α/(1−β))·(1 + γ(1−β))^t + α/(1−β) (monoton wachsend)."},
+{"id":"E3-21","e":3,"th":"Differenzengleichungen","p":"H","t":"Anw","f":"Homogene lineare DiffGL 2. Ordnung y_{t+2} + a₁y_{t+1} + a₀y_t = 0 lösen?","a":"Ansatz y_t = λ^t → charakteristische Gleichung λ² + a₁λ + a₀ = 0.\nZwei verschiedene Nullstellen: y_t^h = c₁λ₁^t + c₂λ₂^t. Doppelte Nullstelle: y_t^h = c₁λ^t + c₂·t·λ^t. (Wronski-Determinante für Folgen.)"},
+{"id":"E3-22","e":3,"th":"Differenzengleichungen","p":"M","t":"Anw","f":"Inhomogene lineare DiffGL 2. Ordnung mit polynomieller Störung r_t?","a":"y_t = y_t^s + y_t^h; Ansatz y_t^s = Polynom in t gleichen Grades (ggf. mit t multiplizieren, falls der Ansatz eine homogene Lösung trifft); Koeffizientenvergleich."}
+,
+{"id":"E4-01","e":4,"th":"Grundlagen Statistik","p":"H","t":"Def","f":"Stichprobenfunktion (Statistik); Unterschied Schätzer und Schätzwert?","a":"T(ω) = g(X₁(ω),…,X_N(ω)) fasst die Stichprobe zusammen. Schätzer Θ̂ = g(X₁,…,X_N): Zufallsvariable (große Buchstaben). Schätzwert θ̂ = g(x₁,…,x_N): konkreter Wert nach Einsetzen der Realisationen."},
+{"id":"E4-02","e":4,"th":"Grundlagen Statistik","p":"H","t":"Aufz","f":"Mittelwert X̄: Definition, Erwartungswert, Varianz?","a":"X̄ = (1/N)Σ Xₙ; E[X̄] = μ (erwartungstreu); Var[X̄] = σ²/N. Voraussetzung: unabhängige Stichprobenvariablen (Mittelungseffekt)."},
+{"id":"E4-03","e":4,"th":"Grundlagen Statistik","p":"M","t":"Def","f":"Dichotome Variablen / Indikatoren Xₙ = 1(A)?","a":"Bernoulli B(1,π): E[Xₙ] = π = P(A), Var = π(1−π). X̄ = p̂ = relative Häufigkeit = Schätzer für π; Var[p̂] = π(1−π)/N."},
+{"id":"E4-04","e":4,"th":"Grundlagen Statistik","p":"H","t":"Def","f":"Stichprobenvarianz S²: Definition; warum Division durch N−1?","a":"S² = (1/(N−1))Σ(Xₙ−X̄)²; E[S²] = σ² (erwartungstreu durch N−1; Verschiebungssatz). S_*² = (1/N)Σ(Xₙ−X̄)² ist verzerrt: E[S_*²] = (N−1)/N·σ² (asymptotisch unverzerrt)."},
+{"id":"E4-05","e":4,"th":"Grundlagen Statistik","p":"M","t":"Ver","f":"Ist die Standardabweichung S = √S² erwartungstreu?","a":"Nein: E[S] ≤ σ, da Var(S) = σ² − (E[S])² ≥ 0."},
+{"id":"E4-06","e":4,"th":"Grundlagen Statistik","p":"M","t":"Def","f":"Was ist eine Stichprobenverteilung?","a":"F(t) = P{T ≤ t} der Stichprobenfunktion T; Grundlage der Testverteilungen."},
+{"id":"E4-07","e":4,"th":"Testverteilungen","p":"H","t":"Def","f":"Standardnormalverteilung: Dichte, Verteilungsfunktion, wichtige Quantile, Symmetrie?","a":"φ(z) = (1/√(2π))·e^(−z²/2); kumulierte Verteilungsfunktion Φ(z). Quantile: z(0,95)=1,65; z(0,975)=1,96; z(0,99)=2,33; z(0,995)=2,58. Symmetrie: z(α) = −z(1−α)."},
+{"id":"E4-08","e":4,"th":"Testverteilungen","p":"H","t":"Aufz","f":"χ²-Verteilung: Definition, Momente, Anwendungen?","a":"Z = Σ Xₙ² ~ χ²(N) für unabhängige Xₙ ~ N(0,1); E[Z] = N, Var = 2N; für N > 30: √(2Z) − √(2N−1) ≈ N(0,1).\n(1/σ²)Σ(Xₙ−μ)² ~ χ²(N); (N−1)S²/σ² ~ χ²(N−1)."},
+{"id":"E4-09","e":4,"th":"Testverteilungen","p":"H","t":"Aufz","f":"t-Verteilung: Definition, Momente, Anwendung?","a":"Z = X/√(Y/N) ~ t(N) mit X ~ N(0,1), Y ~ χ²(N); E = 0 (N>1), Var = N/(N−2) (N>2); N → ∞: N(0,1) (ab N>30 approx.). Anwendung: (X̄−μ)/(S/√N) ~ t(N−1)."},
+{"id":"E4-10","e":4,"th":"Testverteilungen","p":"H","t":"Def","f":"F-Verteilung: Definition, Quantilsbeziehung, Anwendung?","a":"Z = (X/M)/(Y/N) ~ F(M,N) mit X ~ χ²(M), Y ~ χ²(N); Zähler-/Nenner-Freiheitsgrade nicht vertauschen; E[Z] = N/(N−2); f(p,M,N) = 1/f(1−p,N,M). Varianzvergleich: (S₂²/σ₂²)/(S₁²/σ₁²) ~ F(M−1,N−1)."},
+{"id":"E4-11","e":4,"th":"Schätzeigenschaften","p":"H","t":"Aufz","f":"Erwartungstreue, Bias, MSE?","a":"Erwartungstreu: E[Θ̂] = θ (Bias = 0). Schätzfehler = Θ̂ − θ; Bias = E[Θ̂] − θ; MSE = E[(Θ̂−θ)²] = Var[Θ̂] + Bias²."},
+{"id":"E4-12","e":4,"th":"Schätzeigenschaften","p":"H","t":"Def","f":"Wirksamkeit und Effizienz eines Schätzers?","a":"Unverzerrter Schätzer mit kleinerer Varianz ist wirksamer; effizient = kleinste Varianz unter allen unverzerrten Schätzern. Wirksamster linearer Schätzer für μ: X̄ (Var = σ²/N)."},
+{"id":"E4-13","e":4,"th":"Schätzeigenschaften","p":"H","t":"Def/Ver","f":"Konsistenz; Tschebyscheff-Ungleichung?","a":"Konsistent: P{|Θ̂_N − θ| ≥ c} → 0 für N → ∞ (Konvergenz in Wahrscheinlichkeit); hinreichend: Var → 0. Tschebyscheff: P{|X−E[X]| ≥ c} ≤ Var(X)/c². plim X̄ = μ."},
+{"id":"E4-14","e":4,"th":"ML-Schätzung","p":"H","t":"Anw","f":"Vorgehen bei der Maximum-Likelihood-Schätzung; Beispiele?","a":"i.i.d. Daten: L(θ) = Π f(Xₙ|θ) (stetig) bzw. Π π(Xₙ|θ) (diskret); Log-Likelihood ℓ = Σ ln f (Produkte → Summen, Maximum an derselben Stelle). Θ̂_ML = argmax L: 1. Ableitung = 0 lösen, 2. Ableitung < 0 prüfen. Bsp.: Exponentialverteilung → θ̂ = 1/X̄; Bernoulli → θ̂ = X̄."},
+{"id":"E4-15","e":4,"th":"ML-Schätzung","p":"M","t":"Aufz","f":"Asymptotische Eigenschaften des ML-Schätzers; Varianzschätzung?","a":"Asymptotisch konsistent, asymptotisch effizient, asymptotisch normalverteilt. V̂ = (−(1/N)·ℓ''(θ̂))⁻¹; Var ≈ V̂/N; Standardfehler = √(V̂/N). Bsp. Bernoulli: Var = X̄(1−X̄)/N."},
+{"id":"E4-16","e":4,"th":"Konfidenzintervalle","p":"H","t":"Def","f":"Was ist ein Konfidenzintervall? Wie ist die Wahrscheinlichkeitsaussage zu verstehen?","a":"Zufälliges Intervall K = [U,O] mit P{U ≤ θ ≤ O} = 1−α. Die Aussage betrifft die zufälligen Intervallgrenzen, nicht θ selbst; in 100(1−α)% der Fälle überdeckt K den wahren Wert."},
+{"id":"E4-17","e":4,"th":"Konfidenzintervalle","p":"H","t":"Anw","f":"KI für μ: σ² bekannt / unbekannt / große Stichprobe?","a":"σ² bekannt (normalverteilt): X̄ ± z(1−α/2)·σ/√N. σ² unbekannt: X̄ ± t(1−α/2,N−1)·S/√N (zufällige Länge). Beliebige Verteilung, N > 30 (Zentraler Grenzwertsatz): approx. X̄ ± z·σ/√N. Länge 2zσ/√N: steigt mit σ und 1−α, sinkt mit N."},
+{"id":"E4-18","e":4,"th":"Konfidenzintervalle","p":"H","t":"Anw","f":"KI für Anteilswert π und für Varianz σ²?","a":"π (dichotom, großer Stichprobenumfang): p̂ ± z(1−α/2)·√(p̂(1−p̂)/N); Voraussetzung Nπ ≥ 5 und N(1−π) ≥ 5; exakt auch über Binomialverteilung.\nσ² (normalverteilt): [(N−1)S²/χ²(1−α/2,N−1), (N−1)S²/χ²(α/2,N−1)] — wegen χ² asymmetrisch."},
+{"id":"E4-19","e":4,"th":"Konfidenzintervalle","p":"M","t":"Anw","f":"KI für den Korrelationskoeffizienten ρ (Fisher-Z-Transformation)?","a":"Z = (√(N−3)/2)·(ln((1+R)/(1−R)) − ln((1+ρ)/(1−ρ))) ≈ N(0,1) (bivariat normal). KI: [(e^A−1)/(e^A+1), (e^B−1)/(e^B+1)] mit A,B = ln((1+R)/(1−R)) ∓ 2z/√(N−3)."},
+{"id":"E4-20","e":4,"th":"Hypothesentests","p":"H","t":"Anw","f":"Aufbau eines Signifikanztests (5 Schritte)?","a":"1) H₀ und H₁ über Parameter der Grundgesamtheit formulieren (nicht über Schätzer). 2) Signifikanzniveau α = P{H₀ ablehnen | H₀ richtig}. 3) Teststatistik T mit Verteilung unter H₀. 4) Ablehnungsbereich R mit P{T ∈ R | H₀} = α. 5) T ∈ R → H₀ ablehnen, sonst beibehalten."},
+{"id":"E4-21","e":4,"th":"Hypothesentests","p":"H","t":"Def","f":"Fehler 1. und 2. Art, Güte, Asymmetrie der Hypothesen?","a":"α-Fehler: H₀ ablehnen, obwohl richtig. β-Fehler: H₀ beibehalten, obwohl falsch. Güte = 1 − β. „Beibehalten“ heißt nicht „bewiesen“. α und β sind nicht simultan minimierbar (kleineres α → größeres β)."},
+{"id":"E4-22","e":4,"th":"Hypothesentests","p":"H","t":"Aufz","f":"Ein-Stichproben-Tests: Prüfgrößen und Verteilungen für μ, σ², π?","a":"μ: Gauß-Test Z = (X̄−μ₀)/(σ/√N) ~ N(0,1) (σ² bekannt); t-Test T = (X̄−μ₀)/(S/√N) ~ t(N−1); approximativer Gauß-Test (N > 30). σ²: χ² = (N−1)S²/σ₀² ~ χ²(N−1). Anteilswert π: Z = (p̂−π₀)/√(π₀(1−π₀)/N) ≈ N(0,1) (exakt: Binomial).\nZweiseitig: |T| > Quantil 1−α/2; rechtsseitig: T > Quantil 1−α; linksseitig: T < Quantil α."},
+{"id":"E4-23","e":4,"th":"Hypothesentests","p":"M","t":"Anw","f":"Jarque-Bera-Test auf Normalverteilung?","a":"JB = N·SK̂²/6 + N·(KÛ−3)²/24 ≈ χ²(2); Normalverteilung: Schiefe SK = 0, Kurtosis KU = 3."},
+{"id":"E4-24","e":4,"th":"Hypothesentests","p":"H","t":"Zus","f":"p-Wert; Dualität von Test und Konfidenzintervall?","a":"p-Wert = Überschreitungswahrscheinlichkeit p = P(|T| > |t| | H₀); ablehnen falls p < α; zugleich kleinstes Signifikanzniveau, bei dem noch abgelehnt würde. Dualität: KI überdeckt θ₀ ⟺ H₀: θ = θ₀ wird beibehalten."},
+{"id":"E4-25","e":4,"th":"Hypothesentests","p":"M","t":"Ver","f":"Gütefunktion und Operationscharakteristik (OC)?","a":"Gütefunktion g(μ) = P{H₀ ablehnen | μ} = 1 − OC(μ); steigt mit dem Stichprobenumfang N. OC(μ) = P{H₀ beibehalten | μ}."},
+{"id":"E4-26","e":4,"th":"Zusammenhangsanalyse","p":"H","t":"Def","f":"Korrelationskoeffizient: Population ρ und Schätzer R (Pearson)?","a":"ρ = Cov(X,Y)/√(Var X · Var Y). Schätzer R = S(X,Y)/(S(X)S(Y)) = Σ(Xₙ−X̄)(Yₙ−Ȳ)/√(Σ(Xₙ−X̄)²·Σ(Yₙ−Ȳ)²) mit S(X,Y) = (1/(N−1))Σ(Xₙ−X̄)(Yₙ−Ȳ)."},
+{"id":"E4-27","e":4,"th":"Zusammenhangsanalyse","p":"H","t":"Anw","f":"Signifikanztests für ρ = 0 bzw. ρ = ρ₀?","a":"H₀: ρ = 0 (bivariat normal): T = √(N−2)·R/√(1−R²) ~ t(N−2).\nH₀: ρ = ρ₀: Fisher-Z ≈ N(0,1): Z = (√(N−3)/2)·(ln((1+R)/(1−R)) − ln((1+ρ₀)/(1−ρ₀)))."},
+{"id":"E4-28","e":4,"th":"Zusammenhangsanalyse","p":"M","t":"Def","f":"Spearmans Rangkorrelation R_Sp (ordinalskaliert)?","a":"Produkt-Moment-Korrelation der Ränge; ohne Bindungen: R_Sp = 1 − 6ΣDₙ²/(N(N²−1)) (Dₙ = Rangdifferenz); invariant gegen streng monotone Transformationen; Test: √(N−2)·R_Sp/√(1−R_Sp²) ~ t(N−2); bei Bindungen: Durchschnittsränge."},
+{"id":"E4-29","e":4,"th":"Zusammenhangsanalyse","p":"M","t":"Anw","f":"χ²-Unabhängigkeitstest für nominale Merkmale?","a":"Kreuztabelle I×J: χ² = Σᵢⱼ (nᵢⱼ − Nπ̂ᵢⱼ)²/(Nπ̂ᵢⱼ) ~ χ²((I−1)(J−1)) mit erwarteten Häufigkeiten Nπ̂ᵢⱼ = nᵢ·n_·j/N (Unabhängigkeit: P(A∩B) = P(A)P(B))."},
+{"id":"E4-30","e":4,"th":"Zusammenhangsanalyse","p":"H","t":"Ver","f":"Zusammenhang Korrelation und Kausalität?","a":"Korrelation ist notwendig, aber nicht hinreichend für Kausalität. ρ erfasst nur linearen Zusammenhang (z. B. Y = X²: unkorreliert, aber abhängig). Unabhängigkeit ⇒ unkorreliert; Korrelation ⇒ abhängig. Bei Normalverteilung: Unabhängigkeit ⟺ Unkorreliertheit. Mögliche dritte Variablen prüfen."},
+{"id":"E4-31","e":4,"th":"Regressionsanalyse","p":"H","t":"Def","f":"Lineares Regressionsmodell: Gleichung und Bedeutung der Größen?","a":"Yₙ = α + βXₙ + εₙ. X = Regressor (erklärende Variable), Y = Regressand, ε = Störgröße (Spezifikationsfehler, weggelassene Variablen). Parameter: α (Achsenabschnitt), β (Steigung), σ² = Var(ε)."},
+{"id":"E4-32","e":4,"th":"Regressionsanalyse","p":"H","t":"Anw","f":"KQ-Schätzer (OLS) und abgeleitete Größen?","a":"Minimiere S(α,β) = Σ(Yₙ−α−βXₙ)². β̂ = Σ(Xₙ−X̄)(Yₙ−Ȳ)/Σ(Xₙ−X̄)² = R_xy·S_y/S_x; α̂ = Ȳ − β̂X̄. Vorzeichen(β̂) = Vorzeichen(R_xy). Residuen ε̂ₙ = Yₙ − Ŷₙ (Mittelwert 0); σ̂² = SQR/(N−2). Die Gerade verläuft durch (X̄,Ȳ) — Interzept immer mit schätzen."},
+{"id":"E4-33","e":4,"th":"Regressionsanalyse","p":"H","t":"Aufz","f":"Die 5 Annahmen des klassischen linearen Regressionsmodells und Folgerung?","a":"1) E[εₙ] = 0; 2) Var[εₙ] = σ² (Homoskedastizität); 3) Cov(εₙ,εₘ) = 0 für n ≠ m; 4) εₙ ~ N(0,σ²); 5) Xₙ deterministisch (bzw. Betrachtung bedingt auf x). Dann sind α̂, β̂, σ̂² erwartungstreu und α̂, β̂ normalverteilt."},
+{"id":"E4-34","e":4,"th":"Regressionsanalyse","p":"H","t":"Aufz","f":"Varianzen der KQ-Schätzer α̂ und β̂?","a":"Var(α̂) = σ²·(1/N + X̄²/Σ(Xₙ−X̄)²); Var(β̂) = σ²/Σ(Xₙ−X̄)² = (1/N)·σ²/σ_X²."},
+{"id":"E4-35","e":4,"th":"Regressionsanalyse","p":"H","t":"Anw","f":"KI und t-Tests für die Regressionsparameter α, β?","a":"(β̂−β)/σ̂_β ~ t(N−2) mit σ̂_β = σ̂/√(Σ(Xₙ−X̄)²); KI: β̂ ± t(1−α/2,N−2)·σ̂_β; Test H₀: β = β₀ mit T = (β̂−β₀)/σ̂_β ~ t(N−2). Analog für α."},
+{"id":"E4-36","e":4,"th":"Regressionsanalyse","p":"H","t":"Anw","f":"Prognoseintervall für ein individuelles Y₀ bei gegebenem X₀?","a":"Ŷ₀ ± t(1−α/2,N−2)·σ̂·√(1 + 1/N + (X₀−X̄)²/Σ(Xₙ−X̄)²). Prognosefehlervarianz = σ²·(1 + 1/N + (X₀−X̄)²/Σ(Xₙ−X̄)²). Intervall schmaler bei größerem N, größerer Streuung von X, kleinerem σ²."},
+{"id":"E4-37","e":4,"th":"Regressionsanalyse","p":"H","t":"Aufz","f":"Varianzenzerlegung, Bestimmtheitsmaß R², globaler F-Test, ANOVA-Tafel?","a":"SQT = SQE + SQR (total = erklärt + Rest). R² = SQE/SQT = R_xy² ∈ [0,1] (PRE-Maß). Globaler F-Test H₀: β = 0: F = SQE/(SQR/(N−2)) ~ F(1,N−2); F = (N−2)·R²/(1−R²); F = t². ANOVA: Hypothese df = 1, Residuen df = N−2, Total df = N−1."},
+{"id":"E4-38","e":4,"th":"Regressionsanalyse","p":"H","t":"Ver","f":"Robuste Standardfehler (Eicker-Huber-White) bei Heteroskedastie?","a":"Dann sind die üblichen Varianzschätzer verzerrt (tendenziell zu klein → |t| zu groß); die KQ-Schätzer selbst bleiben unverzerrt. Robuster Schätzer: σ̂_β,r = √(Σ(Xₙ−X̄)²ε̂ₙ² / [Σ(Xₙ−X̄)²]²). Robuste SE in der Praxis routinemäßig verwenden."},
+{"id":"E4-39","e":4,"th":"Regressionsanalyse","p":"H","t":"Ver","f":"Omitted-Variable-Bias: Wann ist β̂₁ verzerrt?","a":"Wenn eine relevante Variable X₂ (β₂ ≠ 0) ausgelassen wird, die mit X₁ korreliert (R ≠ 0) — auch für N → ∞. Vorzeichen der Verzerrung = Vorzeichen von R_{X₁,X₂}; umso stärker, je stärker die Korrelation. Irrelevante Variablen (ausgelassen oder inkludiert) verursachen keine Verzerrung."},
+{"id":"E4-40","e":4,"th":"Regressionsanalyse","p":"M","t":"Def","f":"Multiples lineares Regressionsmodell und Strategie der Modellspezifikation?","a":"Yₙ = α + β₁X₁ₙ + … + β_qX_qₙ + εₙ; KQ-Schätzung analog (Matrixschreibweise). Strategie: großes Modell starten, insignifikante Regressoren schrittweise eliminieren (General-to-Specific)."},
+{"id":"E4-41","e":4,"th":"Regressionsanalyse","p":"M","t":"Aufz","f":"Adjustiertes Bestimmtheitsmaß R²_adj; F-Test zum Vergleich geschachtelter Modelle?","a":"R²_adj = 1 − (SQR/(N−q−1))/(SQT/(N−1)); R² steigt stets mit zusätzlichen Regressoren, R²_adj nicht. F-Test: F = ((SQR_restr − SQR_unrestr)/Δdf)/(SQR_unrestr/df_unrestr)."},
+{"id":"E4-42","e":4,"th":"Regressionsanalyse","p":"H","t":"Ver","f":"Multikollinearität: Ursache, Konsequenz, Varianzinflation, Bias-Varianz-Zielkonflikt?","a":"Korrelierte Regressoren; imperfekte Multikollinearität ist der Standardfall, perfekte (R² = 1, z. B. X₂ = lineare Funktion von X₁) ist vermeidbar. Keine Verzerrung, aber erhöhte Varianz: Var(β̂₁) = (1/N)·1/(1−R²_X1X2)·σ²/σ²_X1 — steigt nichtlinear, symmetrisch zum Vorzeichen. Bias-Varianz-Zielkonflikt: viele Regressoren → wenig Bias, hohe Varianz; wenige → umgekehrt."}
+];
+const LS='lk32741_v1';
+let ratings={};try{ratings=JSON.parse(localStorage.getItem(LS))||{}}catch(e){ratings={}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(ratings))}catch(e){}}
+const app=document.getElementById('app');
+let view='menu';
+const filters={e:'all',p:'all',mode:'all',shuffle:false};
+let deck=[],idx=0,flipped=false,sess={k:0,u:0,f:0};
+const PNAME={H:'Hoch',M:'Mittel',N:'Niedrig'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function filtered(){
+  let c=CARDS.filter(function(x){
+    if(filters.e!=='all'&&String(x.e)!==filters.e)return false;
+    if(filters.p==='H'&&x.p!=='H')return false;
+    if(filters.p==='HM'&&x.p==='N')return false;
+    if(filters.mode==='new'&&ratings[x.id])return false;
+    if(filters.mode==='retry'&&ratings[x.id]!=='u'&&ratings[x.id]!=='f')return false;
+    return true;
+  });
+  if(filters.shuffle){c=c.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=c[i];c[i]=c[j];c[j]=t}}
+  return c;
+}
+function counts(){let k=0,u=0,f=0,n=0;for(let i=0;i<CARDS.length;i++){const r=ratings[CARDS[i].id];if(r==='k')k++;else if(r==='u')u++;else if(r==='f')f++;else n++}return{k:k,u:u,f:f,n:n}}
+function renderMenu(){
+  view='menu';
+  const c=counts();const total=CARDS.length;const pct=Math.round(100*c.k/total);
+  app.innerHTML=
+   '<h1>Lernkarten 32741</h1>'+
+   '<p class="sub">Vertiefung der Wirtschaftsmathematik und Statistik · '+total+' Karten · Fortschritt wird lokal im Browser gespeichert</p>'+
+   '<div class="panel">'+
+    '<div class="statline"><span><b>'+c.k+'</b> von '+total+' als korrekt bewertet</span><span>'+pct+'%</span></div>'+
+    '<div class="bar"><div style="width:'+pct+'%"></div></div>'+
+    '<div class="statline"><span><span class="dot" style="background:#16a34a"></span>'+c.k+' korrekt</span><span><span class="dot" style="background:#d97706"></span>'+c.u+' unsicher</span><span><span class="dot" style="background:#dc2626"></span>'+c.f+' falsch</span><span>'+c.n+' neu</span></div>'+
+   '</div>'+
+   '<div class="panel">'+
+    '<h2>Lernrunde starten</h2>'+
+    '<div class="field"><label>Einheit</label><select id="fE">'+
+     '<option value="all">Alle Einheiten</option>'+
+     '<option value="1">Einheit 1: Lineare Algebra &amp; Lineare Optimierung</option>'+
+     '<option value="2">Einheit 2: Diff.rechnung mehrerer Variablen &amp; Nichtlineare Optimierung</option>'+
+     '<option value="3">Einheit 3: Differential- &amp; Differenzengleichungen</option>'+
+     '<option value="4">Einheit 4: Induktive Statistik &amp; Regressionsanalyse</option>'+
+    '</select></div>'+
+    '<div class="field"><label>Priorität</label><select id="fP">'+
+     '<option value="all">Alle</option><option value="HM">Hoch + Mittel</option><option value="H">Nur Hoch</option>'+
+    '</select></div>'+
+    '<div class="field"><label>Karten</label><select id="fM">'+
+     '<option value="all">Alle Karten</option><option value="new">Nur neue (noch nie bewertet)</option><option value="retry">Nur Unsichere &amp; Falsche</option>'+
+    '</select></div>'+
+    '<label class="check"><input type="checkbox" id="fS"> Zufällige Reihenfolge</label>'+
+    '<div class="statline" id="cnt"></div>'+
+    '<button class="btn btn-p" id="start">Lernen starten</button>'+
+    '<button class="btn btn-s" id="reset">Fortschritt zurücksetzen</button>'+
+   '</div>'+
+   '<p class="note">Karte antippen zum Umdrehen, dann bewerten: ✗ falsch (1), ⚠ unsicher (2), ✓ korrekt (3). Tastatur: Leertaste/Enter = umdrehen.</p>';
+  const fE=document.getElementById('fE'),fP=document.getElementById('fP'),fM=document.getElementById('fM'),fS=document.getElementById('fS'),cnt=document.getElementById('cnt');
+  fE.value=filters.e;fP.value=filters.p;fM.value=filters.mode;fS.checked=filters.shuffle;
+  function upd(){filters.e=fE.value;filters.p=fP.value;filters.mode=fM.value;filters.shuffle=fS.checked;const n=filtered().length;cnt.textContent=n+' Karte'+(n===1?'':'n')+' in dieser Auswahl';}
+  fE.onchange=upd;fP.onchange=upd;fM.onchange=upd;fS.onchange=upd;upd();
+  document.getElementById('start').onclick=function(){
+    deck=filtered();
+    if(!deck.length){cnt.textContent='Keine Karten in dieser Auswahl — bitte Filter anpassen.';return}
+    idx=0;flipped=false;sess={k:0,u:0,f:0};renderStudy();
+  };
+  document.getElementById('reset').onclick=function(){
+    if(confirm('Gesamten Lernfortschritt (Bewertungen) wirklich löschen?')){ratings={};save();renderMenu()}
+  };
+}
+function renderStudy(){
+  view='study';
+  const c=deck[idx],n=deck.length,dis=flipped?'':'disabled';
+  app.innerHTML=
+   '<div class="topbar"><span>Karte '+(idx+1)+' / '+n+'</span><span>'+sess.k+' ✓ &nbsp;'+sess.u+' ⚠ &nbsp;'+sess.f+' ✗</span></div>'+
+   '<div class="bar"><div style="width:'+(idx/n*100)+'%"></div></div>'+
+   '<div class="meta"><span class="bdg b-id">'+c.id+'</span><span class="bdg b-e">E'+c.e+'</span><span class="bdg b-'+c.p+'">'+PNAME[c.p]+'</span><span class="bdg b-t">'+esc(c.t)+'</span><span style="font-size:13px;color:#64748b">'+esc(c.th)+'</span></div>'+
+   '<div class="flip'+(flipped?' flipped':'')+'" id="card"><div class="flip-inner">'+
+    '<div class="face front"><div class="lab">FRAGE</div><div class="txt">'+fmt(c.f)+'</div></div>'+
+    '<div class="face back"><div class="lab">ANTWORT</div><div class="txt">'+fmt(c.a)+'</div></div>'+
+   '</div></div>'+
+   '<div class="rates">'+
+    '<button class="rate r-f" id="bF" '+dis+'>✗ Falsch <span style="font-weight:400;font-size:12px">(1)</span></button>'+
+    '<button class="rate r-u" id="bU" '+dis+'>⚠ Unsicher <span style="font-weight:400;font-size:12px">(2)</span></button>'+
+    '<button class="rate r-k" id="bK" '+dis+'>✓ Korrekt <span style="font-weight:400;font-size:12px">(3)</span></button>'+
+   '</div>'+
+   '<p class="hint">Karte antippen: '+(flipped?'zur Frage':'zur Antwort')+' zeigen</p>';
+  document.getElementById('card').onclick=function(){flipped=!flipped;renderStudy()};
+  document.getElementById('bF').onclick=function(){rate('f')};
+  document.getElementById('bU').onclick=function(){rate('u')};
+  document.getElementById('bK').onclick=function(){rate('k')};
+}
+function rate(r){
+  if(view!=='study'||!flipped)return;
+  ratings[deck[idx].id]=r;save();sess[r]++;idx++;
+  if(idx>=deck.length){renderDone()}else{flipped=false;renderStudy()}
+}
+function renderDone(){
+  view='done';
+  const total=sess.k+sess.u+sess.f;
+  app.innerHTML=
+   '<h1>Runde geschafft</h1><p class="sub">'+total+' Karten bearbeitet</p>'+
+   '<div class="panel">'+
+    '<div class="row"><span><span class="dot" style="background:#16a34a"></span>Korrekt</span><b>'+sess.k+'</b></div>'+
+    '<div class="row"><span><span class="dot" style="background:#d97706"></span>Unsicher</span><b>'+sess.u+'</b></div>'+
+    '<div class="row"><span><span class="dot" style="background:#dc2626"></span>Falsch</span><b>'+sess.f+'</b></div>'+
+   '</div>'+
+   '<div class="panel">'+
+    '<button class="btn btn-p" id="dRetry">Unsichere &amp; Falsche wiederholen</button>'+
+    '<button class="btn btn-s" id="dAgain">Diese Auswahl erneut lernen</button>'+
+    '<button class="btn btn-s" id="dMenu">Zurück zum Menü</button>'+
+   '</div>';
+  document.getElementById('dRetry').onclick=function(){filters.mode='retry';startRound()};
+  document.getElementById('dAgain').onclick=function(){filters.mode='all';startRound()};
+  document.getElementById('dMenu').onclick=renderMenu;
+}
+function startRound(){deck=filtered();if(!deck.length){renderMenu();return}idx=0;flipped=false;sess={k:0,u:0,f:0};renderStudy()}
+document.addEventListener('keydown',function(e){
+  if(view!=='study')return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flipped=!flipped;renderStudy()}
+  else if(e.key==='1')rate('f');
+  else if(e.key==='2')rate('u');
+  else if(e.key==='3')rate('k');
+});
+renderMenu();
+</script>
+</body>
+</html>
