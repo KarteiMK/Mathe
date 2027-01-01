@@ -1,5 +1,5 @@
 /* Lernkarten-App – zentrale Logik für index.html und alle Themenseiten.
-   Themenseiten definieren `const CARDS=[...]` und rufen LK.initTopic('M'|'ER', CARDS) auf.
+   Themenseiten definieren `const CARDS=[...]` und rufen LK.initTopic('M'|'ER'|'IR', CARDS) auf.
    index.html ruft LK.initIndex() auf. */
 (function(){
 'use strict';
@@ -48,11 +48,14 @@ var AREAS=[
  { g:'M',  name:'32741 — Wirtschaftsmathematik & Statistik', page:'mathe.html',
    desc:'Lineare Algebra & Lineare Optimierung · Diff.rechnung mehrerer Variablen & Nichtlineare Optimierung · Differential- & Differenzengleichungen · Induktive Statistik & Regressionsanalyse', t:130 },
  { g:'ER', name:'31011 — Externes Rechnungswesen', page:'externesrechnungswesen.html',
-   desc:'Organisation & Kontenplan · Steuerlehre · Buchhaltung (Doppik, Erfolgsermittlung, Abgrenzung, Abschluss) · Jahresabschluss, Bilanzpolitik & -analyse', t:92 }
+   desc:'Organisation & Kontenplan · Steuerlehre · Buchhaltung (Doppik, Erfolgsermittlung, Abgrenzung, Abschluss) · Jahresabschluss, Bilanzpolitik & -analyse', t:92 },
+ { g:'IR', name:'31031 — Internes Rechnungswesen & funktionale Steuerung', page:'internesrechnungswesen.html',
+   desc:'Einheit 1: KLR – Grundstruktur von Kostenrechnungssystemen · Einheit 2: KLR – Systeme der KLR · Einheit 3: Produktion & Logistik · Einheit 4: Marketing', t:112 }
 ];
 var UNITS={
  M:[['1','Einheit 1: Lineare Algebra & Lineare Optimierung'],['2','Einheit 2: Diff.rechnung mehrerer Variablen & Nichtlineare Optimierung'],['3','Einheit 3: Differential- & Differenzengleichungen'],['4','Einheit 4: Induktive Statistik & Regressionsanalyse']],
- ER:[['1.1','Heft 1.1: Organisation & Leistungsnachweis'],['1.2','Heft 1.2: Kontenplan'],['1.3','Heft 1.3: Grundbegriffe, GoB & Glossar'],['2','Heft 2: Steuerlehre'],['3.1','Heft 3.1: Grundlagen der Buchhaltung'],['3.2','Heft 3.2: Doppik auf Basis der Bilanz'],['3.3','Heft 3.3: Erfolgsermittlung & Erfolgsverbuchung'],['3.4','Heft 3.4: Abgrenzung, Eröffnung/Abschluss, Organisation'],['3.5','Heft 3.5: Vorräte, Zahlungsverkehr & AfA'],['4.1','Heft 4.1: Bilanzierungsregeln, -zwecke & Bilanztheorie'],['4.2','Heft 4.2: Handelsrechtliche Grundlagen & Bilanzierung'],['4.3','Heft 4.3: Bewertung, GuV, Anhang & Offenlegung'],['4.4','Heft 4.4: Jahresabschlusspolitik & -analyse']]
+ ER:[['1.1','Heft 1.1: Organisation & Leistungsnachweis'],['1.2','Heft 1.2: Kontenplan'],['1.3','Heft 1.3: Grundbegriffe, GoB & Glossar'],['2','Heft 2: Steuerlehre'],['3.1','Heft 3.1: Grundlagen der Buchhaltung'],['3.2','Heft 3.2: Doppik auf Basis der Bilanz'],['3.3','Heft 3.3: Erfolgsermittlung & Erfolgsverbuchung'],['3.4','Heft 3.4: Abgrenzung, Eröffnung/Abschluss, Organisation'],['3.5','Heft 3.5: Vorräte, Zahlungsverkehr & AfA'],['4.1','Heft 4.1: Bilanzierungsregeln, -zwecke & Bilanztheorie'],['4.2','Heft 4.2: Handelsrechtliche Grundlagen & Bilanzierung'],['4.3','Heft 4.3: Bewertung, GuV, Anhang & Offenlegung'],['4.4','Heft 4.4: Jahresabschlusspolitik & -analyse']],
+ IR:[['1.1','Einheit 1: KLR – Grundstruktur von Kostenrechnungssystemen'],['2','Einheit 2: KLR – Systeme der KLR'],['3','Einheit 3: Einführung in die Produktion und Logistik'],['4','Einheit 4: Einführung in das Marketing']]
 };
 
 /* ---------- index.html: Gebietsübersicht ---------- */
@@ -63,9 +66,9 @@ function initIndex(){
   function areaCard(a){
     var t=totals[a.g]||a.t;
     var i,r;
-    /* IDs gehören eindeutig zu einem Gebiet (ER-IDs tragen das Präfix ER-) */
+    /* IDs gehören eindeutig zu einem Gebiet (Präfix ER- bzw. IR-; M-IDs tragen keines) */
     var ids=Object.keys(ratings), gk=0,gu=0,gf=0;
-    for(i=0;i<ids.length;i++){ var id=ids[i]; var isER=id.indexOf('ER-')===0; if((a.g==='ER')===isER){ r=ratings[id]; if(r==='k')gk++; else if(r==='u')gu++; else if(r==='f')gf++; } }
+    for(i=0;i<ids.length;i++){ var id=ids[i]; var owner=id.indexOf('ER-')===0?'ER':(id.indexOf('IR-')===0?'IR':'M'); if(owner===a.g){ r=ratings[id]; if(r==='k')gk++; else if(r==='u')gu++; else if(r==='f')gf++; } }
     var pct=t?Math.round(100*gk/t):0;
     return '<a class="panel area" href="'+a.page+'">'+
       '<h2 style="margin-top:0">'+esc(a.name)+'</h2>'+
@@ -176,7 +179,7 @@ function initTopic(g, CARDS){
     app.innerHTML=
      '<div class="topbar"><span style="display:flex;gap:8px"><a class="btn btn-s" href="index.html">⌂ Alle Gebiete</a><button class="btn btn-s" id="mBtn">☰ Menü</button></span><span>Karte '+(idx+1)+' / '+n+'</span><span>'+sess.k+' ✓ &nbsp;'+sess.u+' ⚠ &nbsp;'+sess.f+' ✗</span></div>'+
      '<div class="bar"><div style="width:'+(idx/n*100)+'%"></div></div>'+
-     '<div class="meta"><span class="bdg b-id">'+c.id+'</span><span class="bdg b-e">'+(g==='ER'?'Heft '+esc(String(c.e)):'E'+c.e)+'</span><span class="bdg b-'+c.p+'">'+PNAME[c.p]+'</span><span class="bdg b-t">'+esc(c.t)+'</span><span style="font-size:13px;color:#64748b">'+esc(c.th)+'</span></div>'+
+     '<div class="meta"><span class="bdg b-id">'+c.id+'</span><span class="bdg b-e">'+(g==='ER'?'Heft '+esc(String(c.e)):(g==='IR'?'Einheit '+esc(String(c.e)):'E'+c.e))+'</span><span class="bdg b-'+c.p+'">'+PNAME[c.p]+'</span><span class="bdg b-t">'+esc(c.t)+'</span><span style="font-size:13px;color:#64748b">'+esc(c.th)+'</span></div>'+
      '<div class="flip'+(flipped?' flipped':'')+'" id="card"><div class="flip-inner">'+
       '<div class="face front"><div class="lab">FRAGE</div><div class="txt">'+fmt(c.f)+'</div></div>'+
       '<div class="face back"><div class="lab">ANTWORT</div><div class="txt">'+fmt(c.a)+'</div></div>'+
